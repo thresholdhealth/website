@@ -214,3 +214,13 @@ for slug, title, key, desc in pages:
     body = secs[key] + extra[key]
     open(os.path.join(SITE, slug + '.html'), 'w').write(HEAD.format(title=title, desc=html.escape(desc), root='') + body + FOOT.format(root=''))
 print('pages built')
+
+# ---------- sitemap.xml and robots.txt (help Google find every page) ----------
+BASE = 'https://thresholdhealthinstitute.com/'
+urls = [''] + [p + '.html' for p in ('research', 'global-lessons', 'approach', 'about', 'privacy')]
+urls += [u for _, _, _, _, _, u in items if u]
+open(os.path.join(SITE, 'sitemap.xml'), 'w').write(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + ''.join(f'  <url><loc>{BASE}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
+open(os.path.join(SITE, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n')
+print('sitemap built')
