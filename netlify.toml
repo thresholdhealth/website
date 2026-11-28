@@ -1,3 +1,9 @@
 # Netlify publishes the finished website from the site/ folder.
 [build]
   publish = "site"
+
+# The newsletter page was removed; send any old links to the homepage.
+[[redirects]]
+  from = "/subscribe.html"
+  to = "/"
+  status = 301

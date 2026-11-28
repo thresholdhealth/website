@@ -30,7 +30,7 @@ HEAD = '''<!doctype html>
       <a href="{root}global-lessons.html">Global lessons</a>
       <a href="{root}approach.html">Our approach</a>
       <a href="{root}about.html">About</a>
-      <a class="btn" href="{root}subscribe.html">Subscribe</a>
+      <a class="btn" href="mailto:hello@thresholdhealthinstitute.com">Contact</a>
     </nav>
   </div>
 </header>
@@ -178,7 +178,7 @@ lib = f'''<section class="article" style="max-width:960px">
 <p>Briefings, data snapshots and global lessons from Threshold Health Institute, newest first. Every piece lists its sources in a full bibliography.</p>
 <div class="filters" role="group" aria-label="Filter by theme">{btns}</div>
 <ul class="library" id="library">{''.join(lis)}</ul>
-<p id="empty" style="display:none;margin-top:24px">Nothing published under this theme yet. <a href="subscribe.html">Subscribe</a> to hear when it is.</p>
+<p id="empty" style="display:none;margin-top:24px">Nothing published under this theme yet. <a href="mailto:hello@thresholdhealthinstitute.com">Get in touch</a> if you would like to hear when it is.</p>
 </section>
 <script>
 document.querySelectorAll('.filters button').forEach(function (b) {{
@@ -196,30 +196,21 @@ document.querySelectorAll('.filters button').forEach(function (b) {{
 open(os.path.join(SITE, 'research.html'), 'w').write(HEAD.format(title='Research', desc='All publications from Threshold Health Institute.', root='') + lib + FOOT.format(root=''))
 print('built')
 
-# ---------- section pages (Global lessons, Our approach, About, Subscribe) ----------
+# ---------- section pages (Global lessons, Our approach, About) ----------
 import json
 D = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sections.json')))
-secs = {k: v.replace('href="#subscribe"', 'href="subscribe.html"') for k, v in D['secs'].items()}
+secs = D['secs']
 glob_list = [(d, t, u) for _, d, fmt, th, t, u in items if th == 'global']
 gl = ''.join(f'<li data-theme="global"{"" if u else " class=soon"}><span class="date">{("" if u else "Coming ")}{d}</span><div class="what"><span class="tag">Global lesson</span>' + (f'<a href="{u}">{html.escape(t)}</a>' if u else f'<span class="t">{html.escape(t)}</span>') + '</div></li>' for d, t, u in glob_list)
 extra = {
  'global': f'<section class="article" style="max-width:960px"><p class="kicker">Global lessons series</p><h1>What the NHS can learn from abroad</h1><p>Short, costed studies of how other health systems tackle the problems the NHS faces, and whether their answers would work here.</p><ul class="library">{gl}</ul></section>',
  'approach': '',
  'about': '<section class="white"><div class="wrap section split"><div class="left"><p class="eyebrow">The name</p><h2 class="h2">Why Threshold?</h2></div><div class="right principles"><div><h3>A health economics idea</h3><p>When NICE decides whether the NHS should pay for a treatment, it compares the cost of each extra year of good health with a threshold. Below it, the treatment is usually judged good value.</p></div><div><h3>A question for the whole NHS</h3><p>The same logic applies far beyond new drugs: every pound spent on staff, buildings or services should clear the bar of buying as much health as possible.</p></div><div><h3>Independent by design</h3><p>No party line and no commercial interest: just the evidence, set out with its sources so readers can check it.</p></div><div><h3>Built for decision makers</h3><p>Short, readable analysis for the officials and journalists who shape how NHS money is spent.</p></div></div></div></section>',
- 'subscribe': '',
 }
 pages = [('global-lessons', 'Global lessons', 'global', 'What other health systems do better, what it costs, and whether it would work in the NHS.'),
          ('approach', 'Our approach', 'approach', 'How Threshold Health Institute works: non-partisan, openly funded and fully referenced.'),
-         ('about', 'About', 'about', 'About Shammi Arora and Threshold Health Institute.'),
-         ('subscribe', 'Subscribe', 'subscribe', 'Sign up for The Threshold Briefing.')]
-signup_js = """<script>
-{ const f = document.getElementById('signup'); if (f) f.addEventListener('submit', e => {
-  const note = document.getElementById('form-note');
-  if (f.action.indexOf('YOUR-USERNAME') !== -1) { e.preventDefault(); note.textContent = 'Newsletter sign-up is coming soon. Thanks for your interest.'; }
-  else { note.textContent = 'Thanks! Please check your inbox to confirm your subscription.'; } }); }
-</script>
-"""
+         ('about', 'About', 'about', 'About Shammi Arora and Threshold Health Institute.')]
 for slug, title, key, desc in pages:
-    body = secs[key] + extra[key] + (signup_js if key == 'subscribe' else '')
+    body = secs[key] + extra[key]
     open(os.path.join(SITE, slug + '.html'), 'w').write(HEAD.format(title=title, desc=html.escape(desc), root='') + body + FOOT.format(root=''))
 print('pages built')
