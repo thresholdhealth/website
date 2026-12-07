@@ -153,8 +153,16 @@ article('waiting-list-rising-again', 'Data snapshot · Productivity', 'The NHS w
         "England's elective waiting list has risen by about 270,000 pathways since March, despite record summer activity.",
         snap_blocks, snap_notes, snap_bib)
 
+# ---------- flu commentary ----------
+F = [p for p in open(os.path.join(STYLE, 'flu.txt')).read().split('\n\n') if p.strip()]
+flu_bib = open(os.path.join(STYLE, 'flu_bib.txt')).read().strip().split('\n\n')
+article('flu-jab-uptake', 'News commentary · Costing the shifts', 'Record flu jab numbers hide falling uptake among older people', '7 December 2026',
+        "A record 17.4 million flu jabs this winter, but uptake among people aged 65 and over has fallen as England's early flu wave fills hospital beds.",
+        [('p', p) for p in F], [], flu_bib)
+
 # ---------- research library ----------
 items = [
+ ('2026-12-07', '7 December 2026', 'News commentary', 'shifts', 'Record flu jab numbers hide falling uptake among older people', 'research/flu-jab-uptake.html'),
  ('2026-11-28', '28 November 2026', 'Data snapshot', 'productivity', 'The NHS waiting list is rising again', 'research/waiting-list-rising-again.html'),
  ('2026-11-28b', '28 November 2026', 'Policy briefing', 'value', 'Seventy-eight years of feast and famine: a short history of NHS funding', 'research/nhs-funding-history.html'),
  ('2026-12-17', '17 December 2026', 'Global lesson', 'global', "Denmark's cancer fast-track pathways", None),
