@@ -140,7 +140,7 @@ paper_blocks = [('h', 'Summary'), ('p', P[0]),
 paper_notes = open(os.path.join(STYLE, 'paper_notes.txt')).read().strip().split('\n')
 paper_bib = open(os.path.join(STYLE, 'paper_bib.txt')).read().strip().split('\n\n')
 article('nhs-funding-history', 'Policy briefing · Value for money', 'Seventy-eight years of feast and famine: a short history of NHS funding',
-        '28 November 2026', 'A short history of NHS funding since 1948, and why the timing of funding has mattered as much as its level.',
+        '10 December 2026', 'A short history of NHS funding since 1948, and why the timing of funding has mattered as much as its level.',
         paper_blocks, paper_notes, paper_bib)
 
 # ---------- waiting list snapshot ----------
@@ -164,7 +164,7 @@ article('flu-jab-uptake', 'News commentary · Costing the shifts', 'Record flu j
 items = [
  ('2026-12-07', '7 December 2026', 'News commentary', 'shifts', 'Record flu jab numbers hide falling uptake among older people', 'research/flu-jab-uptake.html'),
  ('2026-11-28', '28 November 2026', 'Data snapshot', 'productivity', 'The NHS waiting list is rising again', 'research/waiting-list-rising-again.html'),
- ('2026-11-28b', '28 November 2026', 'Policy briefing', 'value', 'Seventy-eight years of feast and famine: a short history of NHS funding', 'research/nhs-funding-history.html'),
+ ('2026-12-10', '10 December 2026', 'Policy briefing', 'value', 'Seventy-eight years of feast and famine: a short history of NHS funding', 'research/nhs-funding-history.html'),
  ('2026-12-17', '17 December 2026', 'Global lesson', 'global', "Denmark's cancer fast-track pathways", None),
  ('2026-12-22', '22 December 2026', 'Data snapshot', 'productivity', 'The online GP boom', None),
  ('2026-12-24', '24 December 2026', 'Policy briefing', 'productivity', 'Is the 2% productivity target the right one?', None),
